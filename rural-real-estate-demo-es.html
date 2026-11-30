@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080b12">
+<title>Demo para inmobiliarias rurales — Client System 360</title>
+<meta name="description" content="Demo interactiva para inmobiliarias rurales: consultas por campo en varios idiomas, agentes responsables y pedidos de compradores cruzados con la cartera. Datos ficticios.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://facuk27.github.io/Digital-studio-web-/rural-real-estate-demo-es.html">
+<style>
+:root{color-scheme:dark;--bg:#080b12;--panel:#0f1624;--ink:#f4f7fc;--muted:#9aa8bd;--dim:#76849a;--blue:#80adff;--line:rgba(255,255,255,.11);--green:#83d6b0;--amber:#e9c27c;--red:#f0a0a0}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(ellipse at 80% 0%,rgba(65,111,190,.15),transparent 40%),var(--bg);color:var(--ink);font:14px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:#a9c6ff;text-decoration:none}a:hover{text-decoration:underline}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1200px;margin:auto;padding:22px 24px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1px solid var(--line);padding-bottom:18px}
+.brand{font-size:12px;font-weight:850;letter-spacing:.15em;color:var(--ink);white-space:nowrap}.brand b{color:var(--blue)}.brand:hover{text-decoration:none}
+.topright{display:flex;align-items:center;gap:10px}
+.tag{display:inline-block;border:1px solid rgba(128,173,255,.35);border-radius:99px;padding:5px 10px;font-size:10px;color:#c6d9fb;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.lang{font-size:12px;border:1px solid var(--line);border-radius:7px;padding:6px 10px;color:#c5d5f2}
+.hero{padding:38px 0 8px;display:grid;grid-template-columns:1.4fr .9fr;gap:36px;align-items:end}
+.kicker{font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.03;letter-spacing:-.05em;margin:12px 0;font-weight:650}
+.hero p{color:var(--muted);max-width:640px;margin:0;font-size:15px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:11px 16px;border-radius:7px;border:1px solid transparent;background:#eaf1ff;color:#101827;font-size:13px;font-weight:750;cursor:pointer;text-decoration:none!important}
+.btn:hover{background:#fff}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}.btn.ghost:hover{background:rgba(255,255,255,.06)}
+.btn.small{min-height:36px;padding:7px 12px;font-size:12px}
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:f}
+.flow li{counter-increment:f;display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:12px;color:var(--muted)}
+.flow li:before{content:counter(f);width:26px;height:26px;border-radius:50%;border:1px solid rgba(128,173,255,.45);color:var(--blue);display:grid;place-items:center;font-size:11px;font-weight:800}
+.flow b{display:block;color:var(--ink);font-size:13px}
+.notice{border:1px solid rgba(233,194,124,.32);background:rgba(233,194,124,.06);color:#e2cda6;border-radius:8px;padding:11px 14px;font-size:12px;margin:24px 0 16px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.metric,.panel{border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.025)}
+.metric{padding:15px 16px}.metric small{color:var(--muted);font-size:12px}.metric strong{display:block;font-size:28px;letter-spacing:-.03em;margin-top:2px}.metric em{font-size:10px;color:var(--dim);font-style:normal}
+.metric.alert strong{color:var(--amber)}.metric.risk strong{color:var(--red)}
+.layout{display:grid;grid-template-columns:1.55fr .85fr;gap:14px;margin-top:14px;align-items:start}
+.panel{padding:16px;min-width:0}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.head h2{font-size:14px;margin:0}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:thin}
+.chip{flex:none;border:1px solid var(--line);background:transparent;border-radius:99px;padding:6px 11px;font-size:12px;color:var(--muted);cursor:pointer;min-height:32px}
+.chip[aria-pressed="true"]{background:rgba(128,173,255,.16);border-color:rgba(128,173,255,.5);color:#dbe7ff}
+.chip span{opacity:.7;margin-left:4px}
+input,select,textarea{background:#080d16;border:1px solid var(--line);border-radius:6px;padding:9px 10px;font-size:13px;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:none}
+.search{max-width:280px}
+.list{display:grid}
+.row{display:grid;grid-template-columns:1.5fr 1.1fr .8fr .9fr 1.1fr;gap:12px;align-items:center;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.06);padding:12px 8px;cursor:pointer;border-radius:6px}
+.row:hover{background:rgba(255,255,255,.035)}
+.row.fresh{animation:fresh 2.4s ease-out}
+@keyframes fresh{0%{background:rgba(128,173,255,.25)}100%{background:transparent}}
+.listhead{cursor:default;color:#8492a8;font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding-top:4px;padding-bottom:8px}.listhead:hover{background:transparent}
+.row strong{display:block;font-size:13px}.row small{display:block;color:var(--muted);font-size:11px}
+.cell-label{display:none}
+.status{display:inline-block;border-radius:99px;padding:3px 9px;font-size:11px;background:rgba(128,173,255,.12);color:#b8d1ff;white-space:nowrap}
+.status.s-qualified{background:rgba(160,140,255,.13);color:#cdbfff}.status.s-viewing{background:rgba(131,214,176,.12);color:var(--green)}.status.s-offer{background:rgba(233,194,124,.12);color:var(--amber)}.status.s-follow{background:rgba(255,255,255,.08);color:#d4dbe6}
+.due{font-size:11px}.due.late{color:var(--red)}.due.today{color:var(--amber)}
+.flag{display:inline-block;font-size:10px;color:var(--red);border:1px solid rgba(240,160,160,.4);border-radius:99px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+.empty{color:var(--muted);padding:18px 8px;font-size:13px}
+.side{display:grid;gap:14px}
+.task{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06)}.task:last-child{border:0}
+.task b{display:block;font-size:12px}.task small{color:var(--muted);font-size:11px}
+.note{font-size:12px;color:var(--muted);margin:0}
+.funnel{display:grid;gap:9px}.frow{display:grid;grid-template-columns:105px 1fr 22px;gap:8px;align-items:center;font-size:11px;color:var(--muted)}
+.bar{height:7px;background:#1c293c;border-radius:99px;overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,#5689e6,#a8c8ff);transition:width .3s}
+.closing{margin-top:28px;border:1px solid rgba(128,173,255,.28);border-radius:14px;padding:28px;background:linear-gradient(145deg,rgba(66,113,194,.14),rgba(255,255,255,.02));display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center}
+.closing h2{font-size:clamp(22px,3vw,32px);letter-spacing:-.04em;line-height:1.1;margin:8px 0 10px}
+.closing p{color:var(--muted);margin:0}
+.closing ul{margin:0;padding-left:18px;color:#dce5f4;font-size:13px;display:grid;gap:6px}
+.foot{border-top:1px solid var(--line);margin-top:28px;padding-top:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#7e8ba0;font-size:11px}
+dialog{border:1px solid var(--line);border-radius:14px;background:#0d1320;color:var(--ink);padding:0;width:min(560px,calc(100% - 24px));max-height:calc(100dvh - 24px)}
+dialog::backdrop{background:rgba(3,6,12,.72);backdrop-filter:blur(3px)}
+.dlg{padding:20px;display:grid;gap:14px}
+.dlg-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.dlg-head h2{font-size:20px;margin:4px 0 2px;letter-spacing:-.02em}
+.x{background:transparent;border:1px solid var(--line);border-radius:7px;width:36px;height:36px;cursor:pointer;flex:none;font-size:18px;line-height:1}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin:0}
+.facts div{min-width:0}.facts dt{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}.facts dd{margin:0;font-size:13px}
+.timeline{list-style:none;margin:0;padding:0;display:grid;gap:8px;border-left:1px solid var(--line);padding-left:12px}
+.timeline li{font-size:12px;color:var(--muted)}.timeline li b{color:var(--ink);font-weight:600}
+.msg{background:#080d16;border:1px solid var(--line);border-radius:8px;padding:12px;font-size:13px;white-space:pre-wrap}
+.sub{font-size:11px;color:var(--dim);margin:0}
+.lbl{font-size:11px;color:var(--muted);display:grid;gap:5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(20px);opacity:0;background:#eaf1ff;color:#101827;padding:11px 16px;border-radius:8px;font-size:13px;font-weight:650;transition:.25s;pointer-events:none;z-index:50;width:max-content;max-width:calc(100% - 32px)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:22px}.layout{grid-template-columns:1fr}.closing{grid-template-columns:1fr}}
+@media(max-width:720px){
+ .wrap{padding:16px 16px 32px}
+ .top .tag{display:none}
+ .metrics{grid-template-columns:repeat(2,1fr);gap:10px}.metric strong{font-size:24px}
+ .search{max-width:none}
+ .listhead{display:none}
+ .row{grid-template-columns:1fr auto;gap:6px 10px;padding:13px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px}
+ .row .c-prop,.row .c-val{grid-column:1/-1}
+ .row .c-stage{grid-column:2;grid-row:1;align-self:start}
+ .row .c-next{grid-column:1/-1;border-top:1px dashed rgba(255,255,255,.08);padding-top:7px}
+ .cell-label{display:inline;color:var(--dim);font-size:11px;margin-right:4px}
+ .row .c-prop,.row .c-val{display:flex;gap:4px;align-items:baseline;flex-wrap:wrap}
+ .row .c-prop small,.row .c-val small{display:inline}
+ .grid2{grid-template-columns:1fr}
+ .closing{padding:20px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+.chips+.chips{margin-top:-4px}
+@media(max-width:720px){#orders .task{flex-direction:column;align-items:flex-start!important}}
+</style>
+</head>
+<body><div class="wrap">
+<header class="top"><a class="brand" href="index-es.html">DIGITAL <b>STUDIO</b> WEB</a><div class="topright"><span class="tag">Demo · Datos ficticios</span></div></header>
+<main>
+<section class="hero"><div><div class="kicker">Client System 360 · Inmobiliarias rurales</div><h1>Cada consulta por un campo, en cualquier idioma, con responsable y próximo paso.</h1><p>Un panel pensado para inmobiliarias rurales: consultas que llegan por varios WhatsApp según idioma, celulares de agentes, email y formularios, todas en un mismo lugar. Con hectáreas, departamento, índice CONEAT y presupuesto, y con los pedidos de compradores cruzados contra cada campo que ingresa.</p><div class="cta"><button type="button" class="btn" id="open-form">Simular una consulta desde la web</button><a class="btn ghost" href="#pedidos">Ver pedidos y coincidencias ↓</a></div></div>
+<ol class="flow" aria-label="Cómo funciona"><li><span><b>Un solo registro</b>WhatsApp por idioma, celulares de agentes, email, formularios y registros terminan en el mismo panel.</span></li><li><span><b>Responsable e idioma</b>Cada consulta queda asignada a un agente que habla el idioma del interesado.</span></li><li><span><b>Pedidos ↔ campos</b>Cuando ingresa un campo que encaja con un pedido, aparece la tarea de avisar al comprador.</span></li></ol></section>
+<div class="notice" role="note"><strong>Demostración.</strong> Todas las personas, agentes, campos, pedidos y valores son ficticios. Esta página no está conectada a ningún sitio, CRM, correo ni WhatsApp: lo que hagas acá queda solo en tu navegador y se borra al recargar.</div>
+<section class="metrics" aria-label="Resumen del panel"><article class="metric"><small>Consultas activas</small><strong id="m-active">–</strong><em>Datos de ejemplo</em></article><article class="metric risk"><small>Sin primera respuesta</small><strong id="m-noreply">–</strong><em>Nuevas, sin contactar</em></article><article class="metric alert"><small>Seguimientos vencidos</small><strong id="m-late">–</strong><em>Próximo paso con fecha pasada</em></article><article class="metric"><small>Pedidos con coincidencia</small><strong id="m-match">–</strong><em>Comprador a avisar</em></article></section>
+<div class="layout">
+<section class="panel" aria-labelledby="pipe-h"><div class="head"><h2 id="pipe-h">Consultas, ordenadas por urgencia</h2><input id="search" class="search" type="search" placeholder="Buscar nombre, departamento o ref." aria-label="Buscar consultas"></div>
+<div class="chips" id="chips" role="group" aria-label="Filtrar por etapa"></div>
+<div class="chips" id="langs" role="group" aria-label="Filtrar por idioma"></div>
+<div class="row listhead" aria-hidden="true"><span>Contacto</span><span>Campo</span><span>Superficie / valor</span><span>Etapa</span><span>Próximo paso</span></div>
+<div class="list" id="rows" aria-live="polite"></div></section>
+<aside class="side">
+<section class="panel" aria-labelledby="today-h"><div class="head"><h2 id="today-h">Para hoy</h2><span class="tag">Vencidas y de hoy</span></div><div id="today"></div></section>
+<section class="panel" aria-labelledby="ag-h"><div class="head"><h2 id="ag-h">Por agente</h2><span class="tag">Carga actual</span></div><div class="funnel" id="agents"></div></section>
+<section class="panel" aria-labelledby="fun-h"><div class="head"><h2 id="fun-h">Consultas por idioma</h2></div><div class="funnel" id="funnel"></div></section>
+</aside></div>
+<section class="panel" id="pedidos" aria-labelledby="ped-h" style="margin-top:14px"><div class="head"><h2 id="ped-h">Pedidos de compradores y coincidencias</h2><span class="tag">Cruce automático (simulado)</span></div><p class="note" style="margin-bottom:10px">Cada pedido guarda lo que busca el comprador: departamentos, hectáreas, CONEAT mínimo y presupuesto. Cuando un campo de la cartera cumple todo, aparece acá con el mensaje listo para avisarle.</p><div id="orders"></div></section>
+<section class="closing" id="adaptar"><div><div class="kicker">Siguiente paso</div><h2>Un piloto de 30 días en sus propias cuentas.</h2><p>Lo real no es esta página: es una planilla y un formulario en las cuentas de Google de la inmobiliaria, con sus agentes, sus idiomas y sus pedidos. Al final del piloto se muestran números reales: cuántas consultas entraron y cuántas tuvieron seguimiento.</p><div class="cta"><a class="btn" href="mailto:contacto.digitalstudioweb@gmail.com?subject=Piloto%20de%20seguimiento%20para%20inmobiliaria%20rural">Consultar por el piloto ↗</a><a class="btn ghost" href="index-es.html">Conocer Digital Studio Web</a></div></div>
+<ul><li>Un registro único para todos los canales e idiomas</li><li>Agente responsable y próximo paso con fecha</li><li>Lista diaria de consultas sin respuesta en 48 h</li><li>Pedidos de compradores cruzados con nuevos ingresos</li><li>Plantillas de primer contacto en ES / EN / PT / DE</li></ul></section>
+</main>
+<footer class="foot"><span>Digital Studio Web · Client System 360</span><span>Demo interactiva · Sin integraciones en vivo · No guarda datos</span><a href="privacy.html">Privacidad</a></footer>
+</div>
+
+<dialog id="lead" aria-labelledby="d-name"><div class="dlg">
+<div class="dlg-head"><div><div class="kicker" id="d-op"></div><h2 id="d-name"></h2></div><button type="button" class="x" data-close aria-label="Cerrar">×</button></div>
+<dl class="facts" id="d-facts"></dl>
+<label class="lbl">Etapa<select id="d-stage"></select></label>
+<div><p class="sub" style="margin-bottom:6px" id="d-msg-h">Mensaje sugerido</p><div class="msg" id="d-msg"></div></div>
+<div class="btnrow"><button type="button" class="btn small" id="d-copy">Copiar mensaje</button><button type="button" class="btn ghost small" id="d-contact">Registrar contacto</button></div>
+<p class="sub">En una implementación real, el mensaje se envía desde el WhatsApp o el correo de la inmobiliaria, siempre revisado por el agente.</p>
+<div><p class="sub" style="margin-bottom:6px">Historial</p><ul class="timeline" id="d-log"></ul></div>
+</div></dialog>
+
+<dialog id="newlead" aria-labelledby="f-h"><form class="dlg" id="form">
+<div class="dlg-head"><div><div class="kicker">Simulación de formulario web</div><h2 id="f-h">Nueva consulta</h2></div><button type="button" class="x" data-close aria-label="Cerrar">×</button></div>
+<p class="sub">Así llegaría una consulta desde la web. No se envía nada: aparece en el panel, se asigna a un agente que habla el idioma y se cruza con la cartera.</p>
+<label class="lbl">Nombre<input name="name" required maxlength="60" autocomplete="off" placeholder="Ej.: Thomas Becker"></label>
+<div class="grid2"><label class="lbl">Idioma<select name="lang"><option value="es">Español</option><option value="en">English</option><option value="pt">Português</option><option value="de">Deutsch</option></select></label><label class="lbl">Departamento<select name="dep" id="f-dep"></select></label></div>
+<div class="grid2"><label class="lbl">Hectáreas (mínimo)<input name="hamin" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Ej.: 300"></label><label class="lbl">Presupuesto máximo (USD)<input name="budget" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="Ej.: 5000000"></label></div>
+<div class="btnrow"><button type="submit" class="btn">Enviar consulta de prueba</button><button type="button" class="btn ghost" data-close>Cancelar</button></div>
+</form></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+/* Client System 360 — rural real estate demo. In-memory only: nothing is sent or stored. */
+(function(){
+"use strict";
+const DAY=864e5,now=Date.now();
+const $=s=>document.querySelector(s);
+const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
+const usd=n=>"USD "+Math.round(n).toLocaleString("es-UY");
+const STAGES={new:"Nueva consulta",qualified:"Calificada",viewing:"Visita al campo",offer:"Oferta",follow:"Seguimiento"};
+const SCLS={new:"",qualified:"s-qualified",viewing:"s-viewing",offer:"s-offer",follow:"s-follow"};
+const LANGS={es:"Español",en:"English",pt:"Português",de:"Deutsch"};
+const AGENTS=[{n:"Martín R.",l:["es","en"]},{n:"Carolina S.",l:["es","pt"]},{n:"Federico L.",l:["es","en","de"]}];
+const DEPS=["Colonia","Durazno","Maldonado","Paysandú","San José","Soriano","Tacuarembó"];
+const NEXT={new:"Primera respuesta y calificar",qualified:"Enviar ficha y plano del campo",viewing:"Confirmar visita al campo",offer:"Revisar oferta con el propietario",follow:"Retomar contacto"};
+
+/* Cartera ficticia */
+const FIELDS=[
+ {ref:"R-101",dep:"Soriano",ha:380,coneat:160,ppha:12400,apt:"Agrícola"},
+ {ref:"R-102",dep:"Colonia",ha:95,coneat:175,ppha:13000,apt:"Agrícola-ganadero"},
+ {ref:"R-103",dep:"Paysandú",ha:1450,coneat:98,ppha:4100,apt:"Ganadero-agrícola"},
+ {ref:"R-104",dep:"Durazno",ha:640,coneat:90,ppha:4800,apt:"Ganadero",nuevo:true},
+ {ref:"R-105",dep:"San José",ha:72,coneat:230,ppha:14800,apt:"Agrícola",nuevo:true},
+ {ref:"R-106",dep:"Maldonado",ha:9,coneat:55,ppha:21000,apt:"Chacra turística"},
+ {ref:"R-107",dep:"Tacuarembó",ha:2100,coneat:70,ppha:3600,apt:"Forestal"}
+];
+const F=r=>FIELDS.find(f=>f.ref===r);
+const total=f=>f.ha*f.ppha;
+
+/* Pedidos ficticios */
+const ORDERS=[
+ {id:"P-01",who:"Fondo de inversión (EN)",lang:"en",deps:["Paysandú"],hamin:1000,hamax:3000,coneat:0,budget:6000000},
+ {id:"P-02",who:"Productor ganadero (ES)",lang:"es",deps:["Durazno"],hamin:600,hamax:700,coneat:0,budget:3500000},
+ {id:"P-03",who:"Inversor alemán (DE)",lang:"de",deps:["Colonia","San José"],hamin:50,hamax:200,coneat:160,budget:1200000},
+ {id:"P-04",who:"Familia brasileña (PT)",lang:"pt",deps:["Rocha","Lavalleja"],hamin:20,hamax:80,coneat:0,budget:600000}
+];
+const matches=o=>FIELDS.filter(f=>o.deps.includes(f.dep)&&f.ha>=o.hamin&&f.ha<=o.hamax&&f.coneat>=o.coneat&&total(f)<=o.budget);
+
+/* Consultas ficticias: r=días desde que llegó, c=días desde último contacto (null = nunca), d=próximo paso en días (negativo = vencido) */
+let leads=[
+ {name:"Klaus Weber",lang:"de",ch:"WhatsApp DE",ag:2,ref:"R-102",st:"qualified",r:9,c:6,d:-2},
+ {name:"James Whitfield",lang:"en",ch:"WhatsApp EN",ag:0,ref:"R-103",st:"new",r:1,c:null,d:0},
+ {name:"Mariana Costa",lang:"pt",ch:"WhatsApp PT",ag:1,ref:"R-106",st:"viewing",r:12,c:2,d:1},
+ {name:"Lucía Pereyra",lang:"es",ch:"Formulario web",ag:1,ref:"R-101",st:"offer",r:20,c:3,d:-1},
+ {name:"Andrés Silveira",lang:"es",ch:"Publicar propiedad",ag:0,ref:null,op:"Vende campo en Flores · 210 ha",st:"new",r:2,c:null,d:-1},
+ {name:"Peter Lang",lang:"en",ch:"Email",ag:2,ref:"R-107",st:"follow",r:31,c:15,d:-8},
+ {name:"Rodrigo Fagundes",lang:"pt",ch:"Celular agente",ag:1,ref:"R-101",st:"qualified",r:5,c:1,d:2},
+ {name:"Ana Bentancor",lang:"es",ch:"WhatsApp ES",ag:0,ref:null,op:"Tasación · chacra en Canelones",st:"viewing",r:7,c:1,d:0},
+ {name:"Sabine Krüger",lang:"de",ch:"Registro web",ag:2,ref:"R-105",st:"new",r:0,c:null,d:0}
+];
+leads.forEach((l,i)=>{l.id=i;l.log=[["Consulta recibida por "+l.ch,l.r],["Asignada a "+AGENTS[l.ag].n,l.r]];if(l.c!=null)l.log.push(["Contacto registrado",l.c]);});
+
+const TPL={
+ es:{first:"Hola {n}, gracias por su consulta por el campo {f}. ¿Prefiere que le envíe la ficha completa con plano y CONEAT por acá, o coordinamos una llamada?",follow:"Hola {n}, le escribo por el campo {f}. ¿Pudo revisar la información? Quedo a disposición para coordinar una visita.",match:"Hola {n}, ingresó un campo que coincide con su pedido: {f}. ¿Le envío la ficha?"},
+ en:{first:"Hello {n}, thank you for your inquiry about {f}. Shall I send you the full listing with map and CONEAT details here, or would you prefer a call?",follow:"Hello {n}, following up on {f}. Did you have a chance to review the information? Happy to arrange a site visit.",match:"Hello {n}, a property matching your request has just been listed: {f}. Shall I send you the details?"},
+ pt:{first:"Olá {n}, obrigado pelo contato sobre o campo {f}. Prefere que eu envie a ficha completa com mapa e índice CONEAT por aqui, ou combinamos uma ligação?",follow:"Olá {n}, escrevo sobre o campo {f}. Conseguiu ver as informações? Fico à disposição para agendar uma visita.",match:"Olá {n}, entrou um campo que corresponde ao seu pedido: {f}. Posso enviar a ficha?"},
+ de:{first:"Guten Tag {n}, vielen Dank für Ihre Anfrage zu {f}. Soll ich Ihnen das vollständige Exposé mit Lageplan und CONEAT-Index hier schicken, oder bevorzugen Sie ein Telefonat?",follow:"Guten Tag {n}, ich melde mich wegen {f}. Konnten Sie die Unterlagen prüfen? Gerne vereinbaren wir eine Besichtigung.",match:"Guten Tag {n}, soeben wurde ein Objekt aufgenommen, das zu Ihrer Suche passt: {f}. Darf ich Ihnen das Exposé senden?"}
+};
+const fieldLabel=l=>{if(!l.ref)return l.op||"Búsqueda abierta";const f=F(l.ref);return f.ha.toLocaleString("es-UY")+" ha, "+f.dep+" ("+f.ref+")"};
+const msgFor=l=>(TPL[l.lang]||TPL.es)[l.st==="new"?"first":"follow"].replace("{n}",l.name.split(" ")[0]).replace("{f}",fieldLabel(l));
+const dueTxt=d=>d<0?"Vencido · "+(-d)+" d":d===0?"Hoy":d===1?"Mañana":"En "+d+" días";
+const ago=n=>n===0?"hoy":n===1?"hace 1 día":"hace "+n+" días";
+
+let fStage="all",fLang="all",q="",open=null;
+function filtered(){return leads.filter(l=>(fStage==="all"||l.st===fStage)&&(fLang==="all"||l.lang===fLang)&&(!q||(l.name+" "+fieldLabel(l)+" "+l.ch).toLowerCase().includes(q))).sort((a,b)=>a.d-b.d||(a.c==null?-1:0))}
+function chipRow(box,items,cur,set){box.replaceChildren();items.forEach(([k,lab,n])=>{const b=el("button","chip",lab);b.type="button";b.setAttribute("aria-pressed",String(k===cur));if(n!=null){const s=el("span",null,n);b.append(s)}b.onclick=()=>{set(k);render()};box.append(b)})}
+function render(){
+ chipRow($("#chips"),[["all","Todas",leads.length]].concat(Object.keys(STAGES).map(k=>[k,STAGES[k],leads.filter(l=>l.st===k).length])),fStage,k=>fStage=k);
+ chipRow($("#langs"),[["all","Todos los idiomas"]].concat(Object.keys(LANGS).map(k=>[k,LANGS[k],leads.filter(l=>l.lang===k).length])),fLang,k=>fLang=k);
+ const rows=$("#rows");rows.replaceChildren();const list=filtered();
+ if(!list.length)rows.append(el("div","empty","No hay consultas de ejemplo que coincidan."));
+ list.forEach(l=>{const r=el("button","row"+(l.fresh?" fresh":""));r.type="button";l.fresh=false;
+  const c1=el("span");const n=el("strong",null,l.name);if(l.c==null){n.append(el("span","flag","Sin respuesta"))}c1.append(n,el("small",null,LANGS[l.lang]+" · "+l.ch+" · "+AGENTS[l.ag].n));
+  const f=l.ref&&F(l.ref);
+  const c2=el("span","c-prop");c2.append(el("span","cell-label","Campo"),el("strong",null,l.ref?f.dep+" · "+f.ref:"—"),el("small",null,l.ref?f.apt+" · CONEAT "+f.coneat:l.op));
+  const c3=el("span","c-val");c3.append(el("span","cell-label","Superficie"),el("strong",null,l.ref?f.ha.toLocaleString("es-UY")+" ha":"—"),el("small",null,l.ref?usd(total(f))+" · "+usd(f.ppha)+"/ha":""));
+  const c4=el("span","c-stage");c4.append(el("span","status "+SCLS[l.st],STAGES[l.st]));
+  const c5=el("span","c-next");c5.append(el("span","cell-label","Próximo paso"),el("small",null,NEXT[l.st]),el("span","due"+(l.d<0?" late":l.d===0?" today":""),dueTxt(l.d)));
+  r.append(c1,c2,c3,c4,c5);r.onclick=()=>openLead(l);rows.append(r)});
+ $("#m-active").textContent=leads.length;$("#m-noreply").textContent=leads.filter(l=>l.c==null).length;$("#m-late").textContent=leads.filter(l=>l.d<0).length;
+ const ms=ORDERS.filter(o=>matches(o).length);$("#m-match").textContent=ms.length;
+ const t=$("#today");t.replaceChildren();const td=leads.filter(l=>l.d<=0).sort((a,b)=>a.d-b.d);
+ if(!td.length)t.append(el("p","note","No hay tareas vencidas ni para hoy."));
+ td.forEach(l=>{const d=el("div","task");const a=el("span");a.append(el("b",null,l.name),el("small",null,NEXT[l.st]+" · "+AGENTS[l.ag].n));const s=el("span","due"+(l.d<0?" late":" today"),dueTxt(l.d));d.append(a,s);d.style.cursor="pointer";d.onclick=()=>openLead(l);t.append(d)});
+ bars($("#agents"),AGENTS.map((a,i)=>[a.n,leads.filter(l=>l.ag===i).length]));
+ bars($("#funnel"),Object.keys(LANGS).map(k=>[LANGS[k],leads.filter(l=>l.lang===k).length]));
+ const ob=$("#orders");ob.replaceChildren();
+ ORDERS.forEach(o=>{const m=matches(o);const d=el("div","task");d.style.alignItems="flex-start";const a=el("span");a.append(el("b",null,o.id+" · "+o.who),el("small",null,o.deps.join(" o ")+" · "+o.hamin.toLocaleString("es-UY")+"–"+o.hamax.toLocaleString("es-UY")+" ha"+(o.coneat?" · CONEAT ≥ "+o.coneat:"")+" · hasta "+usd(o.budget)));
+  if(m.length){m.forEach(f=>{const p=el("div","msg",(TPL[o.lang]||TPL.es).match.replace(" {n}","").replace("{f}",f.ha.toLocaleString("es-UY")+" ha, "+f.dep+", CONEAT "+f.coneat+", "+usd(total(f))+" ("+f.ref+")"));p.style.marginTop="8px";a.append(p)})}
+  const s=el("span","status "+(m.length?"s-viewing":"s-follow"),m.length?(m.length+" coincidencia"+(m.length>1?"s":"")+(m.some(f=>f.nuevo)?" · nuevo ingreso":"")):"Sin coincidencias");d.append(a,s);ob.append(d)});
+}
+function bars(box,data){box.replaceChildren();const mx=Math.max(1,...data.map(x=>x[1]));data.forEach(([k,v])=>{const r=el("div","frow");const b=el("div","bar");const s=el("span");s.style.width=(v/mx*100)+"%";b.append(s);r.append(el("span",null,k),b,el("span",null,v));box.append(r)})}
+function openLead(l){open=l;$("#d-op").textContent=LANGS[l.lang]+" · "+l.ch;$("#d-name").textContent=l.name;
+ const fx=$("#d-facts");fx.replaceChildren();const f=l.ref&&F(l.ref);
+ [["Campo",l.ref?f.ha.toLocaleString("es-UY")+" ha · "+f.dep+" · "+f.ref:l.op],["Aptitud / CONEAT",l.ref?f.apt+" · "+f.coneat:"—"],["Valor",l.ref?usd(total(f))+" ("+usd(f.ppha)+"/ha)":"—"],["Responsable",AGENTS[l.ag].n+" ("+AGENTS[l.ag].l.join("/").toUpperCase()+")"],["Consulta recibida",ago(l.r)],["Último contacto",l.c==null?"Todavía no":ago(l.c)]].forEach(([k,v])=>{const d=el("div");d.append(el("dt",null,k),el("dd",null,v));fx.append(d)});
+ const sel=$("#d-stage");sel.replaceChildren();Object.keys(STAGES).forEach(k=>{const o=el("option",null,STAGES[k]);o.value=k;o.selected=k===l.st;sel.append(o)});
+ $("#d-msg-h").textContent="Mensaje sugerido ("+LANGS[l.lang]+")";$("#d-msg").textContent=msgFor(l);
+ const lg=$("#d-log");lg.replaceChildren();l.log.slice().reverse().forEach(([t,d])=>{const li=el("li");li.append(el("b",null,t),document.createTextNode(" · "+ago(d)));lg.append(li)});
+ $("#lead").showModal()}
+let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2600)}
+$("#d-stage").onchange=e=>{open.st=e.target.value;open.d=Math.max(open.d,1);open.log.push(["Etapa cambiada a "+STAGES[open.st],0]);$("#d-msg").textContent=msgFor(open);render();toast("Etapa actualizada")};
+$("#d-copy").onclick=()=>{const m=$("#d-msg").textContent;(navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).then(()=>toast("Mensaje copiado"),()=>toast("No se pudo copiar en este navegador"))};
+$("#d-contact").onclick=()=>{open.c=0;open.d=2;if(open.st==="new")open.st="qualified";open.log.push(["Contacto registrado",0]);render();openLead(open);$("#lead").close();toast("Contacto registrado (simulación)")};
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
+$("#search").oninput=e=>{q=e.target.value.trim().toLowerCase();render()};
+const dep=$("#f-dep");DEPS.forEach(d=>{const o=el("option",null,d);o.value=d;dep.append(o)});
+$("#open-form").onclick=()=>{$("#form").reset();$("#newlead").showModal()};
+$("#form").onsubmit=e=>{e.preventDefault();const fd=new FormData(e.target);const lang=fd.get("lang");const hamin=parseInt(fd.get("hamin"),10)||0;const budget=parseInt(fd.get("budget"),10)||Infinity;const d=fd.get("dep");
+ const fit=FIELDS.filter(f=>f.dep===d&&f.ha>=hamin&&total(f)<=budget).sort((a,b)=>b.coneat-a.coneat)[0];
+ let ag=lang==="es"?0:AGENTS.findIndex(a=>a.l.includes(lang));if(ag<0)ag=0;
+ const l={id:leads.length,name:String(fd.get("name")).trim().slice(0,60)||"Consulta web",lang:lang,ch:"Formulario web",ag:ag,ref:fit?fit.ref:null,op:fit?null:"Busca en "+d+(hamin?" · desde "+hamin+" ha":"")+" (sin campo que coincida)",st:"new",r:0,c:null,d:0,fresh:true,log:[]};
+ l.log=[["Consulta recibida por Formulario web",0],["Asignada a "+AGENTS[ag].n+" por idioma",0]];if(fit)l.log.push(["Cruce con cartera: "+fit.ref,0]);
+ leads.unshift(l);fStage="all";fLang="all";q="";$("#search").value="";$("#newlead").close();render();
+ toast(fit?"Consulta registrada y cruzada con "+fit.ref+". Simulación local: no se envió nada.":"Consulta registrada. Sin campo que coincida: queda como pedido. No se envió nada.")};
+render();
+})();
+</script>
+</body></html>
